@@ -9,8 +9,12 @@ one number z (a logit). Training pushes z up for true groups, down for negatives
 so a partition's summed score = log P(all 4 groups right), which is what
 exhaustive search maximises.
 
+Pooling (how the 4-word input becomes one vector before the head):
+    cls  - the [CLS] token (standard BertForSequenceClassification)
+    mean - average of all token vectors, which is how all-MiniLM-L6-v2 was trained
+
 Train (Colab GPU):
-    python -m src.scorer train --out /content/drive/MyDrive/connections/trained_hard --negatives hard
+    python -m src.scorer train --out /content/drive/MyDrive/connections/trained_hard --negatives hard --pooling mean
 Use (anywhere):
     from src.scorer import TrainedScorer
     sc = TrainedScorer("models/trained_hard")
@@ -24,6 +28,7 @@ import json
 import math
 import random
 import time
+import types
 import zlib
 from pathlib import Path
 
@@ -61,6 +66,47 @@ def _orders(group, n_orders: int) -> list[tuple[str, ...]]:
     return out
 
 
+class MeanPoolClassifier(nn.Module):
+    """Encoder -> average of real (non-padding) token vectors -> Linear -> 1 logit.
+
+    Returns an object with `.logits` so it is a drop-in for the HF classifier.
+    """
+    HEAD_FILE = "mean_head.pt"
+
+    def __init__(self, encoder):
+        super().__init__()
+        self.encoder = encoder
+        self.head = nn.Linear(encoder.config.hidden_size, 1)
+
+    def forward(self, input_ids, attention_mask, **kw):
+        h = self.encoder(input_ids=input_ids, attention_mask=attention_mask, **kw).last_hidden_state
+        m = attention_mask.unsqueeze(-1).to(h.dtype)                 # 1 for real tokens, 0 for padding
+        pooled = (h * m).sum(1) / m.sum(1).clamp(min=1.0)
+        return types.SimpleNamespace(logits=self.head(pooled))
+
+    def save_pretrained(self, out_dir):
+        self.encoder.save_pretrained(out_dir)
+        torch.save(self.head.state_dict(), Path(out_dir) / self.HEAD_FILE)
+
+
+def load_model(path_or_name, pooling: str = "cls", fresh: bool = False):
+    """Load a classifier. fresh=True: new head on a base encoder (start of training).
+    fresh=False: a saved checkpoint (pooling detected from the files)."""
+    from transformers import AutoModel, AutoModelForSequenceClassification
+    if not fresh:
+        pooling = "mean" if (Path(path_or_name) / MeanPoolClassifier.HEAD_FILE).exists() else "cls"
+    if pooling == "cls":
+        kw = {"num_labels": 1} if fresh else {}
+        return AutoModelForSequenceClassification.from_pretrained(path_or_name, **kw)
+    if pooling == "mean":
+        model = MeanPoolClassifier(AutoModel.from_pretrained(path_or_name))
+        if not fresh:
+            model.head.load_state_dict(torch.load(Path(path_or_name) / MeanPoolClassifier.HEAD_FILE,
+                                                  map_location="cpu"))
+        return model
+    raise ValueError(f"pooling must be 'cls' or 'mean', got {pooling!r}")
+
+
 # --------------------------------------------------------------------------- #
 # Inference: the GroupScorer used by search / policy / run_eval
 # --------------------------------------------------------------------------- #
@@ -76,9 +122,9 @@ class TrainedScorer:
     def __init__(self, model_path=None, model=None, tokenizer=None, device=None,
                  batch_size: int = 512, n_orders: int = 1, max_len: int = 32):
         if model is None:
-            from transformers import AutoModelForSequenceClassification, AutoTokenizer
+            from transformers import AutoTokenizer
             tokenizer = AutoTokenizer.from_pretrained(model_path)
-            model = AutoModelForSequenceClassification.from_pretrained(model_path)
+            model = load_model(model_path)
         self.device = _device(device)
         self.model = model.to(self.device).eval()
         self.tokenizer = tokenizer
@@ -145,12 +191,11 @@ def val_metrics(scorer: TrainedScorer, puzzles, val_examples=None) -> dict:
 # --------------------------------------------------------------------------- #
 def train(out_dir, base_model: str = DEFAULT_BASE, negatives: str = "hard", neg_ratio: int = 4,
           epochs: int = 4, lr: float = 2e-5, batch_size: int = 32, warmup: float = 0.1,
-          max_len: int = 32, seed: int = 0, train_puzzles=None, val_puzzles=None,
+          max_len: int = 32, seed: int = 0, pooling: str = "cls", train_puzzles=None, val_puzzles=None,
           device=None, progress: bool = True) -> dict:
     """Fine-tune `base_model` as a 1-logit classifier; keep the best epoch (by val
     partition_acc, then val_loss) in `out_dir`. Returns the training log."""
-    from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
-                              get_linear_schedule_with_warmup)
+    from transformers import AutoTokenizer, get_linear_schedule_with_warmup
     from src.data import load_split
 
     torch.manual_seed(seed)
@@ -161,8 +206,8 @@ def train(out_dir, base_model: str = DEFAULT_BASE, negatives: str = "hard", neg_
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tok = AutoTokenizer.from_pretrained(base_model)
-    # num_labels=1 -> a fresh linear "head" on top of the encoder that outputs one logit.
-    model = AutoModelForSequenceClassification.from_pretrained(base_model, num_labels=1).to(dev)
+    # A fresh linear "head" on top of the pretrained encoder that outputs one logit.
+    model = load_model(base_model, pooling, fresh=True).to(dev)
 
     n_per_epoch = len(train_puzzles) * 4 * (1 + neg_ratio)
     steps = epochs * math.ceil(n_per_epoch / batch_size)
@@ -172,7 +217,8 @@ def train(out_dir, base_model: str = DEFAULT_BASE, negatives: str = "hard", neg_
     val_ex = build_examples(val_puzzles, "hard", neg_ratio, seed=12345)   # fixed across runs
 
     config = dict(base_model=base_model, negatives=negatives, neg_ratio=neg_ratio, epochs=epochs,
-                  lr=lr, batch_size=batch_size, warmup=warmup, max_len=max_len, seed=seed)
+                  lr=lr, batch_size=batch_size, warmup=warmup, max_len=max_len, seed=seed,
+                  pooling=pooling)
     log = {"config": config, "epochs": [], "best_epoch": None}
     scorer = TrainedScorer(model=model, tokenizer=tok, device=dev, max_len=max_len)
 
@@ -228,13 +274,15 @@ def main():
     t.add_argument("--lr", type=float, default=2e-5)
     t.add_argument("--batch_size", type=int, default=32)
     t.add_argument("--seed", type=int, default=0)
+    t.add_argument("--pooling", default="cls", choices=["cls", "mean"])
     v = sub.add_parser("val", help="val metrics for a saved checkpoint")
     v.add_argument("model_path")
     v.add_argument("--n_orders", type=int, default=1)
     a = ap.parse_args()
 
     if a.cmd == "train":
-        train(a.out, a.base_model, a.negatives, a.neg_ratio, a.epochs, a.lr, a.batch_size, seed=a.seed)
+        train(a.out, a.base_model, a.negatives, a.neg_ratio, a.epochs, a.lr, a.batch_size,
+              seed=a.seed, pooling=a.pooling)
     else:
         from src.data import load_split
         print(val_metrics(TrainedScorer(a.model_path, n_orders=a.n_orders), load_split("val")))

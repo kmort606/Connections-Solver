@@ -118,3 +118,13 @@ def test_train_smoke_saves_loadable_checkpoint(tiny_base, tmp_path):
     sc = TrainedScorer(str(out), device="cpu")
     s = sc.score(P.words, tuple(GROUPS[0]))
     assert s <= 0 and math.isfinite(s)
+
+
+def test_train_mean_pooling_saves_and_reloads(tiny_base, tmp_path):
+    out = tmp_path / "trained_mean"
+    log = train(out, base_model=str(tiny_base), epochs=1, lr=1e-3, batch_size=8, pooling="mean",
+                train_puzzles=[P] * 4, val_puzzles=[P], device="cpu", progress=False)
+    assert log["config"]["pooling"] == "mean" and (out / "mean_head.pt").exists()
+    a = TrainedScorer(str(out), device="cpu").score(P.words, tuple(GROUPS[0]))
+    b = TrainedScorer(str(out), device="cpu").score(P.words, tuple(GROUPS[0]))
+    assert a == b and a <= 0                      # reload gives identical scores (head restored)

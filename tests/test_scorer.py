@@ -128,3 +128,12 @@ def test_train_mean_pooling_saves_and_reloads(tiny_base, tmp_path):
     a = TrainedScorer(str(out), device="cpu").score(P.words, tuple(GROUPS[0]))
     b = TrainedScorer(str(out), device="cpu").score(P.words, tuple(GROUPS[0]))
     assert a == b and a <= 0                      # reload gives identical scores (head restored)
+
+
+def test_train_rank_loss_smoke(tiny_base, tmp_path):
+    out = tmp_path / "trained_rank"
+    log = train(out, base_model=str(tiny_base), epochs=1, lr=1e-3, batch_size=16, pooling="mean",
+                loss="rank", lineup=8, train_puzzles=[P] * 4, val_puzzles=[P], device="cpu", progress=False)
+    assert log["config"]["loss"] == "rank" and log["config"]["lineup"] == 8
+    assert math.isfinite(log["epochs"][1]["train_loss"])
+    assert TrainedScorer(str(out), device="cpu").score(P.words, tuple(GROUPS[0])) <= 0

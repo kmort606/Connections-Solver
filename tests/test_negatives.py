@@ -2,7 +2,7 @@
 import random
 from collections import Counter
 
-from src.negatives import (build_examples, puzzle_examples, sample_2plus2, sample_3plus1,
+from src.negatives import (build_examples, build_lineups, puzzle_examples, sample_2plus2, sample_3plus1,
                            sample_random, structure, summarize, to_text)
 from src.puzzle import Group, Puzzle
 
@@ -53,3 +53,18 @@ def test_build_examples_deterministic_and_fresh_per_seed():
 
 def test_to_text():
     assert to_text(("A", "B", "C", "D")) == "A, B, C, D"
+
+
+def test_lineups_true_first_and_negatives_are_its_lookalikes():
+    lus = build_lineups([P], "hard", lineup=8, seed=0)
+    assert len(lus) == 4 and all(len(r) == 8 for r in lus)
+    for row in lus:
+        pos, negs = row[0], row[1:]
+        assert pos.label == 1 and all(e.label == 0 for e in negs)
+        assert len({frozenset(e.group) for e in row}) == 8
+        for e in negs:
+            if e.kind in ("3+1", "2+2"):          # built FROM this lineup's true group
+                shared = len(set(e.group) & set(pos.group))
+                assert shared == (3 if e.kind == "3+1" else 2)
+    assert {r[0].level for r in lus} == {0, 1, 2, 3}
+    assert build_lineups([P], seed=0) == lus and build_lineups([P], seed=1) != lus

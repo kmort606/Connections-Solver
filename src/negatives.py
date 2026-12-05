@@ -60,17 +60,24 @@ def structure(group, puzzle: Puzzle) -> str:
 # --------------------------------------------------------------------------- #
 # Samplers: each returns one 4-word group (unshuffled) from puzzle p
 # --------------------------------------------------------------------------- #
-def sample_3plus1(p: Puzzle, rng: random.Random) -> Group4:
-    a, b = rng.sample(range(4), 2)                   # base group, intruder group
+def _pair(rng, a=None):
+    """(base group, other group) indices; base fixed to `a` if given."""
+    if a is None:
+        return tuple(rng.sample(range(4), 2))
+    return a, rng.choice([i for i in range(4) if i != a])
+
+
+def sample_3plus1(p: Puzzle, rng: random.Random, a: int | None = None) -> Group4:
+    a, b = _pair(rng, a)                             # base group, intruder group
     return tuple(rng.sample(p.groups[a].words, 3) + [rng.choice(p.groups[b].words)])
 
 
-def sample_2plus2(p: Puzzle, rng: random.Random) -> Group4:
-    a, b = rng.sample(range(4), 2)
+def sample_2plus2(p: Puzzle, rng: random.Random, a: int | None = None) -> Group4:
+    a, b = _pair(rng, a)
     return tuple(rng.sample(p.groups[a].words, 2) + rng.sample(p.groups[b].words, 2))
 
 
-def sample_random(p: Puzzle, rng: random.Random) -> Group4:
+def sample_random(p: Puzzle, rng: random.Random, a: int | None = None) -> Group4:
     true = {frozenset(g.words) for g in p.groups}
     while True:
         g = tuple(rng.sample(p.words, 4))
@@ -133,6 +140,40 @@ def build_examples(puzzles, mode: str = "hard", neg_ratio: int = 4, seed: int = 
     rng = random.Random(seed)
     out = list(itertools.chain.from_iterable(
         puzzle_examples(p, mode, neg_ratio, rng, mix) for p in puzzles))
+    rng.shuffle(out)
+    return out
+
+
+def build_lineups(puzzles, mode: str = "hard", lineup: int = 8, seed: int = 0,
+                  mix: dict | None = None) -> list[list[Example]]:
+    """For the ranking loss: one lineup per true group = [that group, lineup-1 negatives].
+
+    Hard negatives are built FROM that group (3+1: three of its words + an intruder;
+    2+2: two of its words + two from another group), i.e. its own look-alikes.
+    The true group is always at index 0 (each text is scored on its own, so the
+    model can't see positions). Lineups are shuffled; a new seed gives fresh ones.
+    """
+    if mode not in ("hard", "random"):
+        raise ValueError(f"mode must be 'hard' or 'random', got {mode!r}")
+    mix = mix or {"hard": MIX_HARD, "random": MIX_RANDOM}[mode]
+    rng = random.Random(seed)
+    out = []
+    for p in puzzles:
+        true = {frozenset(g.words) for g in p.groups}
+        for a, g in enumerate(p.groups):
+            row = [Example(_shuffled(g.words, rng), 1, "pos", p.id, g.level)]
+            seen = set(true)
+            for kind, n in _counts(lineup - 1, mix).items():
+                made, tries = 0, 0
+                while made < n and tries < 1000:
+                    tries += 1
+                    neg = SAMPLERS[kind](p, rng, a)
+                    if frozenset(neg) in seen:
+                        continue
+                    seen.add(frozenset(neg))
+                    row.append(Example(_shuffled(neg, rng), 0, kind, p.id, -1))
+                    made += 1
+            out.append(row)
     rng.shuffle(out)
     return out
 

@@ -36,7 +36,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from src.negatives import build_examples, to_text
+from src.negatives import build_examples, build_lineups, to_text
 
 DEFAULT_BASE = "sentence-transformers/all-MiniLM-L6-v2"   # same encoder as the st_single baseline
 
@@ -191,10 +191,18 @@ def val_metrics(scorer: TrainedScorer, puzzles, val_examples=None) -> dict:
 # --------------------------------------------------------------------------- #
 def train(out_dir, base_model: str = DEFAULT_BASE, negatives: str = "hard", neg_ratio: int = 4,
           epochs: int = 4, lr: float = 2e-5, batch_size: int = 32, warmup: float = 0.1,
-          max_len: int = 32, seed: int = 0, pooling: str = "cls", train_puzzles=None, val_puzzles=None,
+          max_len: int = 32, seed: int = 0, pooling: str = "cls", loss: str = "bce",
+          lineup: int = 8, bce_weight: float = 1.0, train_puzzles=None, val_puzzles=None,
           device=None, progress: bool = True) -> dict:
     """Fine-tune `base_model` as a 1-logit classifier; keep the best epoch (by val
-    partition_acc, then val_loss) in `out_dir`. Returns the training log."""
+    partition_acc, then val_loss) in `out_dir`. Returns the training log.
+
+    loss="bce":  each group judged alone (label 1/0), batches of `batch_size` groups.
+    loss="rank": lineups of 1 true group + (lineup-1) of its own look-alikes; softmax
+                 cross-entropy says "pick the true one" (InfoNCE), plus bce_weight * BCE
+                 so sigma(z) stays a real probability for exhaustive search.
+                 Each step = batch_size // lineup lineups.
+    """
     from transformers import AutoTokenizer, get_linear_schedule_with_warmup
     from src.data import load_split
 
@@ -209,8 +217,12 @@ def train(out_dir, base_model: str = DEFAULT_BASE, negatives: str = "hard", neg_
     # A fresh linear "head" on top of the pretrained encoder that outputs one logit.
     model = load_model(base_model, pooling, fresh=True).to(dev)
 
-    n_per_epoch = len(train_puzzles) * 4 * (1 + neg_ratio)
-    steps = epochs * math.ceil(n_per_epoch / batch_size)
+    if loss not in ("bce", "rank"):
+        raise ValueError(f"loss must be 'bce' or 'rank', got {loss!r}")
+    per_step = max(1, batch_size // lineup)                       # lineups per step (rank)
+    n_groups = len(train_puzzles) * 4                             # true groups per epoch
+    steps = epochs * (math.ceil(n_groups * (1 + neg_ratio) / batch_size) if loss == "bce"
+                      else math.ceil(n_groups / per_step))
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     sched = get_linear_schedule_with_warmup(opt, int(warmup * steps), steps)
     loss_fn = nn.BCEWithLogitsLoss()
@@ -218,7 +230,8 @@ def train(out_dir, base_model: str = DEFAULT_BASE, negatives: str = "hard", neg_
 
     config = dict(base_model=base_model, negatives=negatives, neg_ratio=neg_ratio, epochs=epochs,
                   lr=lr, batch_size=batch_size, warmup=warmup, max_len=max_len, seed=seed,
-                  pooling=pooling)
+                  pooling=pooling, loss=loss, lineup=lineup if loss == "rank" else None,
+                  bce_weight=bce_weight if loss == "rank" else None)
     log = {"config": config, "epochs": [], "best_epoch": None}
     scorer = TrainedScorer(model=model, tokenizer=tok, device=dev, max_len=max_len)
 
@@ -234,23 +247,34 @@ def train(out_dir, base_model: str = DEFAULT_BASE, negatives: str = "hard", neg_
     best = None
     for epoch in range(1, epochs + 1):
         model.train()
-        ex = build_examples(train_puzzles, negatives, neg_ratio, seed=seed * 1000 + epoch)  # fresh negatives
-        batches = range(0, len(ex), batch_size)
+        ep_seed = seed * 1000 + epoch                             # fresh negatives every epoch
+        if loss == "bce":
+            ex = build_examples(train_puzzles, negatives, neg_ratio, seed=ep_seed)
+            batches = [ex[i:i + batch_size] for i in range(0, len(ex), batch_size)]
+        else:
+            lu = build_lineups(train_puzzles, negatives, lineup, seed=ep_seed)
+            batches = [lu[i:i + per_step] for i in range(0, len(lu), per_step)]
         if progress:
             from tqdm.auto import tqdm
             batches = tqdm(batches, desc=f"epoch {epoch}", leave=False)
-        total, t0 = 0.0, time.time()
-        for i in batches:
-            b = ex[i:i + batch_size]
-            enc = tok([to_text(e.group) for e in b], padding=True, truncation=True,
+        total, n_seen, t0 = 0.0, 0, time.time()
+        for b in batches:
+            flat = b if loss == "bce" else [e for row in b for e in row]
+            enc = tok([to_text(e.group) for e in flat], padding=True, truncation=True,
                       max_length=max_len, return_tensors="pt").to(dev)
-            y = torch.tensor([float(e.label) for e in b], device=dev)
+            y = torch.tensor([float(e.label) for e in flat], device=dev)
             z = model(**enc).logits.squeeze(-1)
-            loss = loss_fn(z, y)
-            loss.backward()
+            batch_loss = loss_fn(z, y)
+            if loss == "rank":
+                # rows = lineups, column 0 = the true group -> "pick column 0"
+                rank_loss = nn.functional.cross_entropy(
+                    z.view(len(b), lineup), torch.zeros(len(b), dtype=torch.long, device=dev))
+                batch_loss = rank_loss + bce_weight * batch_loss
+            batch_loss.backward()
             opt.step(); sched.step(); opt.zero_grad()
-            total += loss.item() * len(b)
-        m = evaluate(epoch, total / len(ex))
+            total += batch_loss.item() * len(b)
+            n_seen += len(b)
+        m = evaluate(epoch, total / n_seen)
         m["seconds"] = round(time.time() - t0, 1)
         if best is None or (m["partition_acc"], -m["val_loss"]) > (best["partition_acc"], -best["val_loss"]):
             best = m
@@ -275,6 +299,8 @@ def main():
     t.add_argument("--batch_size", type=int, default=32)
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--pooling", default="cls", choices=["cls", "mean"])
+    t.add_argument("--loss", default="bce", choices=["bce", "rank"])
+    t.add_argument("--lineup", type=int, default=8, help="rank loss: 1 true + lineup-1 negatives")
     v = sub.add_parser("val", help="val metrics for a saved checkpoint")
     v.add_argument("model_path")
     v.add_argument("--n_orders", type=int, default=1)
@@ -282,7 +308,7 @@ def main():
 
     if a.cmd == "train":
         train(a.out, a.base_model, a.negatives, a.neg_ratio, a.epochs, a.lr, a.batch_size,
-              seed=a.seed, pooling=a.pooling)
+              seed=a.seed, pooling=a.pooling, loss=a.loss, lineup=a.lineup)
     else:
         from src.data import load_split
         print(val_metrics(TrainedScorer(a.model_path, n_orders=a.n_orders), load_split("val")))

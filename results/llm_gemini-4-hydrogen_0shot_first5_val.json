@@ -1,0 +1,108 @@
+{
+ "run": "llm_gemini-4-hydrogen_0shot_first5",
+ "config": {
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "shots": 0,
+  "temperature": 0,
+  "limit": 5
+ },
+ "split": "val",
+ "summary": {
+  "solve_rate": 1.0,
+  "group_acc_by_level": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "avg_mistakes": 0.0
+ },
+ "per_puzzle": [
+  {
+   "id": 510,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 482,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 509,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 516,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 513,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  }
+ ]
+}

@@ -34,8 +34,11 @@ def play(solver, puzzle, max_mistakes: int = 4) -> dict:
     correct = [0, 0, 0, 0]
     for g in game.solved:
         correct[g.level] = 1
-    return {"id": puzzle.id, "won": game.won, "groups_correct": correct,
-            "mistakes": game.mistakes, "wasted_turns": wasted}
+    row = {"id": puzzle.id, "won": game.won, "groups_correct": correct,
+           "mistakes": game.mistakes, "wasted_turns": wasted}
+    if hasattr(solver, "stats"):  # e.g. LLMSolver: unparseable / invalid reply counts
+        row.update(solver.stats())
+    return row
 
 
 def summarize(per_puzzle: list[dict]) -> dict:

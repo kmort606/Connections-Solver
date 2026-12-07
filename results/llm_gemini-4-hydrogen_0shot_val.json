@@ -1,0 +1,873 @@
+{
+ "run": "llm_gemini-4-hydrogen_0shot",
+ "config": {
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "shots": 0,
+  "temperature": 0,
+  "limit": null
+ },
+ "split": "val",
+ "summary": {
+  "solve_rate": 1.0,
+  "group_acc_by_level": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "avg_mistakes": 0.0
+ },
+ "per_puzzle": [
+  {
+   "id": 510,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 482,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 509,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 516,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 513,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 512,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 514,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 515,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 511,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 520,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 521,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 522,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 517,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 519,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 518,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 525,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 524,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 527,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 528,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 530,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 529,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 505,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 526,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 531,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 535,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 534,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 537,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 532,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 536,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 523,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 533,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 542,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 538,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 539,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 544,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 540,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 541,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 543,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 546,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 548,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 547,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 550,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 551,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 545,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 561,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 557,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 554,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 555,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 552,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  },
+  {
+   "id": 553,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0,
+   "llm_calls": 3,
+   "unparseable": 0,
+   "invalid": 0,
+   "repeat": 0,
+   "fallback": 0
+  }
+ ]
+}

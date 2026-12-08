@@ -1,0 +1,1223 @@
+{
+ "run": "st_template_greedy_hintson",
+ "config": {
+  "scorer": "st_template",
+  "search": "greedy",
+  "use_one_away": true,
+  "n_orders": null,
+  "model_path": null
+ },
+ "split": "test",
+ "summary": {
+  "solve_rate": 0.06,
+  "group_acc_by_level": [
+   0.35,
+   0.26,
+   0.18,
+   0.09
+  ],
+  "avg_mistakes": 3.83
+ },
+ "per_puzzle": [
+  {
+   "id": 556,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 558,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 562,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 564,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 549,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 563,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 559,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 568,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 570,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 565,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 567,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 566,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 569,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 575,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 571,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 576,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 574,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 577,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 578,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 580,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 572,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 583,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 560,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 581,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 589,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 579,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 587,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 588,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 584,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 582,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 586,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 585,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 590,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 573,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 595,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 593,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0
+  },
+  {
+   "id": 592,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 596,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 591,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 594,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 599,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 603,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 598,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 602,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 600,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 601,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 604,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 609,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 607,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 606,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 611,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 610,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 605,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 608,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 618,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 3,
+   "wasted_turns": 0
+  },
+  {
+   "id": 616,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 613,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 614,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 615,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 617,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 612,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 619,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 620,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 621,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 623,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 627,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 626,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 628,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 625,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 624,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 634,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 633,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 629,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 630,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 638,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 631,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 632,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 635,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 641,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 640,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 643,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 639,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 642,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 636,
+   "won": false,
+   "groups_correct": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 647,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 1,
+   "wasted_turns": 0
+  },
+  {
+   "id": 645,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 646,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 644,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 655,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 648,
+   "won": false,
+   "groups_correct": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 654,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 656,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 652,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 2,
+   "wasted_turns": 0
+  },
+  {
+   "id": 653,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 649,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 650,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 651,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 664,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 0,
+   "wasted_turns": 0
+  },
+  {
+   "id": 663,
+   "won": true,
+   "groups_correct": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "mistakes": 1,
+   "wasted_turns": 0
+  },
+  {
+   "id": 662,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  }
+ ]
+}

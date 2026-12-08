@@ -1,28 +1,22 @@
 {
- "run": "baseline_st_single_greedy",
+ "run": "st_single_beam_hintson",
  "config": {
   "scorer": "st_single",
-  "search": "greedy",
-  "policy": "next_best_no_one_away",
-  "n_orders": null
+  "search": "beam",
+  "use_one_away": true,
+  "n_orders": null,
+  "model_path": null
  },
  "split": "val",
  "summary": {
-  "solve_rate": 0.04,
+  "solve_rate": 0.08,
   "group_acc_by_level": [
-   0.22,
-   0.22,
-   0.06,
-   0.04
+   0.24,
+   0.26,
+   0.1,
+   0.12
   ],
-  "avg_mistakes": 3.88,
-  "partition_solve_rate": 0.02,
-  "partition_acc_by_level": [
-   0.2,
-   0.16,
-   0.02,
-   0.06
-  ]
+  "avg_mistakes": 3.84
  },
  "per_puzzle": [
   {
@@ -35,12 +29,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 482,
@@ -52,12 +41,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 509,
@@ -69,12 +53,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 516,
@@ -86,29 +65,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 513,
-   "won": false,
+   "won": true,
    "groups_correct": [
     1,
-    0,
-    0,
-    0
-   ],
-   "mistakes": 4,
-   "partition_correct": [
     1,
-    0,
-    0,
-    0
-   ]
+    1,
+    1
+   ],
+   "mistakes": 3,
+   "wasted_turns": 0
   },
   {
    "id": 512,
@@ -120,46 +89,31 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 514,
    "won": false,
    "groups_correct": [
     0,
-    1,
+    0,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    1,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 515,
-   "won": true,
+   "won": false,
    "groups_correct": [
-    1,
-    1,
-    1,
-    1
+    0,
+    0,
+    0,
+    0
    ],
-   "mistakes": 0,
-   "partition_correct": [
-    1,
-    1,
-    1,
-    1
-   ]
+   "mistakes": 4,
+   "wasted_turns": 0
   },
   {
    "id": 511,
@@ -171,29 +125,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    1,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 520,
-   "won": false,
+   "won": true,
    "groups_correct": [
-    0,
     1,
-    0,
-    0
+    1,
+    1,
+    1
    ],
-   "mistakes": 4,
-   "partition_correct": [
-    0,
-    1,
-    0,
-    0
-   ]
+   "mistakes": 3,
+   "wasted_turns": 0
   },
   {
    "id": 521,
@@ -205,29 +149,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 522,
    "won": false,
    "groups_correct": [
     0,
-    0,
+    1,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 517,
@@ -236,15 +170,10 @@
     0,
     0,
     0,
-    0
+    1
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 519,
@@ -256,12 +185,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 518,
@@ -273,12 +197,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    1,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 525,
@@ -290,12 +209,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 524,
@@ -307,29 +221,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 527,
-   "won": false,
+   "won": true,
    "groups_correct": [
     1,
     1,
-    0,
-    0
+    1,
+    1
    ],
-   "mistakes": 4,
-   "partition_correct": [
-    1,
-    1,
-    0,
-    0
-   ]
+   "mistakes": 2,
+   "wasted_turns": 0
   },
   {
    "id": 528,
@@ -341,12 +245,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 530,
@@ -358,29 +257,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    1,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 529,
    "won": false,
    "groups_correct": [
-    0,
+    1,
     0,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 505,
@@ -392,12 +281,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 526,
@@ -409,12 +293,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 531,
@@ -426,29 +305,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    1
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 535,
    "won": false,
    "groups_correct": [
     0,
-    1,
     0,
+    1,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    1,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 534,
@@ -460,46 +329,31 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 537,
    "won": false,
    "groups_correct": [
-    1,
+    0,
     0,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    1,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 532,
    "won": false,
    "groups_correct": [
     0,
-    0,
+    1,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 536,
@@ -511,12 +365,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    1,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 523,
@@ -528,12 +377,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 533,
@@ -545,12 +389,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 542,
@@ -562,12 +401,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 538,
@@ -579,29 +413,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 539,
    "won": false,
    "groups_correct": [
     0,
-    1,
+    0,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    1,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 544,
@@ -613,12 +437,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 540,
@@ -630,12 +449,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 541,
@@ -647,29 +461,19 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 543,
    "won": false,
    "groups_correct": [
-    0,
+    1,
     0,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 546,
@@ -677,16 +481,11 @@
    "groups_correct": [
     0,
     0,
-    1,
+    0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 548,
@@ -698,12 +497,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 547,
@@ -715,46 +509,31 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 550,
    "won": false,
    "groups_correct": [
-    0,
+    1,
     0,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 551,
    "won": false,
    "groups_correct": [
     0,
-    0,
+    1,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 545,
@@ -766,12 +545,7 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 561,
@@ -783,32 +557,58 @@
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    0,
-    1,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 557,
    "won": false,
    "groups_correct": [
-    1,
+    0,
     0,
     0,
     0
    ],
    "mistakes": 4,
-   "partition_correct": [
-    1,
-    0,
-    0,
-    0
-   ]
+   "wasted_turns": 0
   },
   {
    "id": 554,
+   "won": false,
+   "groups_correct": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 555,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 552,
+   "won": false,
+   "groups_correct": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "mistakes": 4,
+   "wasted_turns": 0
+  },
+  {
+   "id": 553,
    "won": true,
    "groups_correct": [
     1,
@@ -816,64 +616,8 @@
     1,
     1
    ],
-   "mistakes": 2,
-   "partition_correct": [
-    1,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "id": 555,
-   "won": false,
-   "groups_correct": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "id": 552,
-   "won": false,
-   "groups_correct": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "mistakes": 4,
-   "partition_correct": [
-    1,
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 553,
-   "won": false,
-   "groups_correct": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "mistakes": 4,
-   "partition_correct": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "mistakes": 0,
+   "wasted_turns": 0
   }
  ]
 }

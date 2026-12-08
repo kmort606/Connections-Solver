@@ -61,6 +61,7 @@ def test_summary_counts_labels():
     text = summarize(rows)
     assert "1 rows still unlabeled" in text and "| wordplay | 0 | 0 | 0 | 1 | 1 |" in text
     assert "Fixed by training (st_single missed, trained solved) (1 labeled)" in text
+    assert "| st_single | 2 | 2 (100%) |" in text and "| trained | 2 | 2 (100%) |" in text
 
 
 def test_recorder_passes_through():

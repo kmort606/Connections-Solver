@@ -236,6 +236,14 @@ def summarize(rows) -> str:
             tot = sum(c[(cause, col)] for col in LEVELS)
             if tot:
                 out.append(f"| {cause} | " + " | ".join(str(c[(cause, col)]) for col in LEVELS) + f" | {tot} |")
+    # "Not attempted": the system missed the group and never made a wrong guess using 2+ of
+    # its words, i.e. it ran out of mistakes before getting there (computed, not hand-labeled).
+    out.append("\n## Missed groups never attempted (no wrong guess used 2+ of its words)\n")
+    out.append("| system | missed | never attempted |\n|---|---|---|")
+    for sys_ in SYSTEMS:
+        missed = [r for r in rows if r[f"{sys_}_solved"] == "0"]
+        never = [r for r in missed if not r.get(f"fooled_by_{sys_}", "").strip()]
+        out.append(f"| {sys_} | {len(missed)} | {len(never)} ({len(never) / max(len(missed), 1):.0%}) |")
     return "\n".join(out) + "\n"
 
 

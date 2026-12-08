@@ -7,7 +7,7 @@ Three steps:
   2. sheet   build the labeling sheet: 20 val puzzles the trained scorer lost, one row
              per true group that at least one system missed
              python -m scripts.error_analysis sheet
-             -> analysis/error_analysis_val.csv   (Kevin fills the `cause` column)
+             -> analysis/error_analysis_val.xlsx  (Kevin picks `cause` from the dropdown)
   3. summary count causes by color and by system
              python -m scripts.error_analysis summary
              -> results/error_summary.md
@@ -18,7 +18,6 @@ i.e. where its words got pulled into a false group (red-herring evidence).
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import random
 from collections import Counter
@@ -30,10 +29,19 @@ from src.puzzle import LEVELS
 
 ROOT = Path(__file__).resolve().parent.parent
 TRACES = ROOT / "results" / "traces"
-SHEET = ROOT / "analysis" / "error_analysis_val.csv"
+SHEET = ROOT / "analysis" / "error_analysis_val.xlsx"
 SUMMARY = ROOT / "results" / "error_summary.md"
 SYSTEMS = {"st_single": "st_single_greedy_hintson", "trained": "trained_hard_greedy_hintson"}
-CAUSES = ["wordplay", "red_herring", "rare_word", "multi_word", "trivia", "vague_category", "other"]
+CAUSES = {
+    "wordplay": "link is about spelling/sound, not meaning (hidden word, homophone, anagram, ___ + word)",
+    "trivia": "needs specific knowledge (teams, brands, people, pop culture)",
+    "red_herring": "clear category, but its words fit another plausible group and fooled_by shows the system fell for it",
+    "rare_word": "an uncommon word, or a word used in an unusual sense",
+    "multi_word": "phrases or compound items (SLOT MACHINE)",
+    "vague_category": "loose category; many board words 'kind of' fit",
+    "other": "none of the above; say why in notes (e.g. 'not reached')",
+}
+COLOR_FILL = {"yellow": "F9DF6D", "green": "A0C35A", "blue": "B0C4EF", "purple": "BA81C5"}
 
 
 # --------------------------------------------------------------------------- #
@@ -107,6 +115,85 @@ def build_rows(puzzles, results: dict, traces: dict, n: int = 20, seed: int = 0)
     return rows
 
 
+COLUMNS = [  # (key, header, width)
+    ("puzzle_id", "puzzle", 8), ("date", "date", 11), ("color", "color", 8),
+    ("group_name", "group name", 24), ("words", "group words", 30),
+    ("st_single_solved", "st_single solved", 9), ("trained_solved", "trained solved", 9),
+    ("cause", "CAUSE (pick)", 16), ("notes", "notes", 28),
+    ("fooled_by_st_single", "fooled by (st_single wrong guesses)", 40),
+    ("fooled_by_trained", "fooled by (trained wrong guesses)", 40),
+    ("all_16_words", "all 16 words", 60),
+]
+
+
+def write_xlsx(rows, path: Path):
+    """Readable labeling workbook: colored by level, banded by puzzle, cause dropdown,
+    frozen header, and a 'codes' sheet explaining each cause."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "label"
+    ws.append([h for _, h, _ in COLUMNS])
+    for i, (_, _, w) in enumerate(COLUMNS, start=1):
+        ws.column_dimensions[ws.cell(1, i).column_letter].width = w
+    for c in ws[1]:
+        c.font = Font(bold=True)
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+        c.fill = PatternFill("solid", fgColor="DDDDDD")
+    ws.row_dimensions[1].height = 32
+    ws.freeze_panes = "E2"                                   # header + puzzle/group columns stay visible
+
+    band = [PatternFill("solid", fgColor="FFFFFF"), PatternFill("solid", fgColor="F2F2F2")]
+    cause_fill = PatternFill("solid", fgColor="FFF2CC")
+    top = Border(top=Side(style="medium"))
+    keys = [k for k, _, _ in COLUMNS]
+    prev, b = None, 1
+    for r in rows:
+        ws.append([r[k] for k in keys])
+        row = ws.max_row
+        new_puzzle = r["puzzle_id"] != prev
+        if new_puzzle:
+            b, prev = 1 - b, r["puzzle_id"]
+        for j, k in enumerate(keys, start=1):
+            c = ws.cell(row, j)
+            c.alignment = Alignment(wrap_text=k not in ("all_16_words",), vertical="top")
+            c.fill = band[b]
+            if new_puzzle:
+                c.border = top
+        ws.cell(row, keys.index("color") + 1).fill = PatternFill("solid", fgColor=COLOR_FILL[r["color"]])
+        ws.cell(row, keys.index("cause") + 1).fill = cause_fill
+
+    dv = DataValidation(type="list", formula1=f"=codes!$A$2:$A${len(CAUSES) + 1}", allow_blank=True,
+                        showErrorMessage=True, errorTitle="Unknown code", error="Pick a cause from the list.")
+    col = ws.cell(1, keys.index("cause") + 1).column_letter
+    dv.add(f"{col}2:{col}{ws.max_row}")
+    ws.add_data_validation(dv)
+    ws.auto_filter.ref = ws.dimensions
+
+    codes = wb.create_sheet("codes")
+    codes.append(["cause", "use when (check in this order, take the first that fits)"])
+    for k, v in CAUSES.items():
+        codes.append([k, v])
+    codes.column_dimensions["A"].width = 16
+    codes.column_dimensions["B"].width = 100
+    for c in codes[1]:
+        c.font = Font(bold=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+
+
+def read_xlsx(path: Path) -> list[dict]:
+    from openpyxl import load_workbook
+    ws = load_workbook(path, read_only=True)["label"]
+    rows = list(ws.iter_rows(values_only=True))
+    header = {h: k for k, h, _ in COLUMNS}
+    keys = [header[h] for h in rows[0]]
+    return [{k: ("" if v is None else str(v).strip()) for k, v in zip(keys, r)} for r in rows[1:] if any(r)]
+
+
 def run_sheet(n: int, split: str = "val"):
     puzzles = load_split(split)
     results, traces = {}, {}
@@ -118,15 +205,10 @@ def run_sheet(n: int, split: str = "val"):
         if not f.exists():
             print(f"[sheet] no trace for {s} (fooled_by column will be empty): run `trace` first")
     rows = build_rows(puzzles, results, traces, n)
-    SHEET.parent.mkdir(parents=True, exist_ok=True)
-    if SHEET.exists() and any(r["cause"] for r in csv.DictReader(SHEET.open(encoding="utf-8"))):
+    if SHEET.exists() and any(r["cause"] for r in read_xlsx(SHEET)):
         raise SystemExit(f"{SHEET} already has labels; not overwriting. Delete it first if you mean to.")
-    with SHEET.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    write_xlsx(rows, SHEET)
     print(f"[sheet] {len(rows)} missed groups from {len({r['puzzle_id'] for r in rows})} puzzles -> {SHEET}")
-    print("        cause codes: " + ", ".join(CAUSES))
 
 
 # --------------------------------------------------------------------------- #
@@ -158,7 +240,7 @@ def summarize(rows) -> str:
 
 
 def run_summary():
-    rows = list(csv.DictReader(SHEET.open(encoding="utf-8")))
+    rows = read_xlsx(SHEET)
     text = summarize(rows)
     SUMMARY.write_text(text)
     print(text)

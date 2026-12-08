@@ -71,3 +71,18 @@ def test_recorder_passes_through():
     s = S(); rec = Recorder(s)
     rec.reset(P.words); g = rec.next_guess(P.words); rec.feedback(g, "wrong")
     assert s.last == "wrong" and rec.log == [[list(g), "wrong"]]
+
+
+def test_xlsx_roundtrip_with_labels(tmp_path):
+    from scripts.error_analysis import read_xlsx, write_xlsx
+    pid = str(P.id)
+    results = {"st_single": {pid: {"won": False, "groups_correct": [1, 0, 0, 0]}},
+               "trained": {pid: {"won": False, "groups_correct": [1, 1, 0, 0]}}}
+    rows = build_rows([P], results, {"st_single": {}, "trained": {}}, n=5)
+    rows[0]["cause"] = "red_herring"
+    f = tmp_path / "sheet.xlsx"
+    write_xlsx(rows, f)
+    back = read_xlsx(f)
+    assert len(back) == 3 and back[0]["cause"] == "red_herring" and back[1]["cause"] == ""
+    assert back[0]["st_single_solved"] == "0" and back[0]["trained_solved"] == "1"
+    assert "| red_herring | 0 | 1 | 0 | 0 | 1 |" in summarize(back)

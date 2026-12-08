@@ -81,5 +81,16 @@ Mean diff = extra groups solved per puzzle by A. CI excluding 0 and sign p < 0.0
 
 ## Scorer training runs (val metrics, no game)
 
-_No training logs found in results/training_logs/._
+| run | negatives | loss | pooling | lr | best epoch | val loss | top1 true | partition acc |
+|---|---|---|---|---|---|---|---|---|
+| trained_hard_lr1e-4 | hard | bce | cls | 0.0001 | 3 | 0.472 | 0.16 | 0.075 |
+| trained_hard_lr1e-5 | hard | bce | cls | 1e-05 | 1 | 0.499 | 0.22 | 0.095 |
+| trained_hard_lr3e-5 | hard | bce | cls | 3e-05 | 2 | 0.472 | 0.16 | 0.105 |
+| trained_hard_mean_lr1e-5 | hard | bce | mean | 1e-05 | 1 | 0.492 | 0.18 | 0.125 |
+| trained_hard_mean_lr3e-5 | hard | bce | mean | 3e-05 | 3 | 0.444 | 0.16 | 0.120 |
+| trained_hard_rank_lr1e-5 | hard | rank | mean | 1e-05 | 2 | 0.488 | 0.18 | 0.110 |
+| trained_hard_rank_lr3e-5 | hard | rank | mean | 3e-05 | 4 | 0.524 | 0.22 | 0.125 |
+| trained_random | random | rank | mean | 3e-05 | 3 | 0.482 | 0.24 | 0.125 |
+
+Reference, pretrained st_single on the same metrics (val): top1 true 0.28, partition acc 0.115.
 

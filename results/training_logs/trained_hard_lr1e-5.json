@@ -1,0 +1,69 @@
+{
+  "config": {
+    "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "negatives": "hard",
+    "neg_ratio": 4,
+    "epochs": 5,
+    "lr": 1e-05,
+    "batch_size": 32,
+    "warmup": 0.1,
+    "max_len": 32,
+    "seed": 0
+  },
+  "epochs": [
+    {
+      "epoch": 0,
+      "train_loss": NaN,
+      "top1_true": 0.0,
+      "partition_acc": 0.01,
+      "partition_solve": 0.0,
+      "val_loss": 0.6983957886695862
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.5602063447611102,
+      "top1_true": 0.22,
+      "partition_acc": 0.095,
+      "partition_solve": 0.0,
+      "val_loss": 0.49873530864715576,
+      "seconds": 46.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.49062013496414886,
+      "top1_true": 0.16,
+      "partition_acc": 0.085,
+      "partition_solve": 0.0,
+      "val_loss": 0.4700961410999298,
+      "seconds": 45.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4755906790370223,
+      "top1_true": 0.18,
+      "partition_acc": 0.085,
+      "partition_solve": 0.0,
+      "val_loss": 0.4664986729621887,
+      "seconds": 46.8
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4616745719849814,
+      "top1_true": 0.18,
+      "partition_acc": 0.075,
+      "partition_solve": 0.0,
+      "val_loss": 0.4606683850288391,
+      "seconds": 47.2
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.45548138084770745,
+      "top1_true": 0.18,
+      "partition_acc": 0.08,
+      "partition_solve": 0.0,
+      "val_loss": 0.45853057503700256,
+      "seconds": 47.4
+    }
+  ],
+  "best_epoch": 1
+}

@@ -44,6 +44,8 @@ tests/              unit tests (python -m pytest -q)
 
 ## Reproduce
 
+Trained model (trained_hard, the final model): https://drive.google.com/drive/folders/1V-42la1wbsI4sbBqbO9gEyPbvuhYb_sL?usp=sharing. Download it into models/trained_hard/ to run the eval commands without retraining.
+
 ```bash
 pip install -r requirements.txt
 python -m pytest -q                       # all tests

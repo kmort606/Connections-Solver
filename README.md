@@ -14,6 +14,8 @@ A solver for the NYT **Connections** puzzle (16 words → 4 hidden groups of 4, 
 
 Fine-tuning adds +0.30 solved groups per puzzle (95% paired-bootstrap CI [+0.05, +0.56], sign test p = 0.04). The gain is in yellow/green/blue; purple (wordplay) is unchanged. The solve-rate difference alone is not significant. Full tables and every paired test: [`results/analysis.md`](results/analysis.md). LLM results (Gemini) are in `results/llm_*`; see the paper for the contamination caveat.
 
+AI use. Most code was written with Claude (Anthropic) following interfaces and specs we designed. We made the design decisions (negative mix, loss and pooling changes, val-only tuning, final settings), ran every experiment, and hand-labeled the error analysis. Each AI-assisted file has an attribution comment at the top.
+
 ## Layout
 
 ```

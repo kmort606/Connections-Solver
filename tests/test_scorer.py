@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Step 6 checks for the trained scorer. Run:  python -m pytest -q
 
 No internet needed: a fake "model" tests the scoring/search plumbing, and a tiny

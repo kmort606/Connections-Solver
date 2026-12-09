@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Step 1 check. Run from repo root:  python -m pytest -q"""
 import dataclasses
 

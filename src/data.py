@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Load, clean, and split the NYT Connections dataset.
 
 Usage (from repo root):

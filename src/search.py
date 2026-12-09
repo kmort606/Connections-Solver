@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Search over groupings: greedy, beam, exhaustive.
 
 Key trick: a board of n words has C(n,4) candidate groups (1,820 for 16). Score

@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Run embedding baselines + greedy search on val/test -> results/baseline_*.json
 
     python -m scripts.run_baseline --scorer st_single --split val

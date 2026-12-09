@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Trained group scorer: a cross-encoder fine-tuned on same-puzzle negatives.
 
 The model reads one 4-word group as text ("BASS, PIKE, SOLE, TROUT") and outputs

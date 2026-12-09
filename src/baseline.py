@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Embedding-baseline GroupScorers.
 
 score(words, group) = mean pairwise cosine similarity of the 4 words' vectors (6 pairs).

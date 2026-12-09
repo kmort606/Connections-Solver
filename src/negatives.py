@@ -1,3 +1,6 @@
+# AI attribution: code written with Claude (Anthropic) from specs our team designed
+# (interfaces in PROJECT_CONTEXT.md). Design decisions, experiments, and testing on
+# real data by Kevin Mortenson.
 """Training examples for the trained group scorer: positives + negatives.
 
 Each example is a 4-word group with label 1 (a true group) or 0 (not one).

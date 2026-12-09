@@ -1,3 +1,5 @@
+# AI ATTRIBUTION: This file was written with the help of Claude (Anthropic's AI assistant).
+# Claude drafted the code at Emme's direction; Emme reviewed, ran, and tested it.
 """Game policy: turns group scores into guesses and uses game feedback.
 
 `ScorerPolicy` implements the Solver protocol (PROJECT_CONTEXT.md §5):

@@ -1,3 +1,5 @@
+# AI ATTRIBUTION: This file was written with the help of Claude (Anthropic's AI assistant).
+# Claude drafted the code at Emme's direction; Emme reviewed, ran, and tested it.
 """Run the LLM baseline through the game -> results/llm_<model>_<k>shot_<split>.json
 
     export GEMINI_API_KEY=...               # or ANTHROPIC_API_KEY / OPENAI_API_KEY (never commit keys)

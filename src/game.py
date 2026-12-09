@@ -1,3 +1,5 @@
+# AI ATTRIBUTION: This file was written with the help of Claude (Anthropic's AI assistant).
+# Claude drafted the code at Emme's direction; Emme reviewed, ran, and tested it.
 """Connections game simulator (spec: PROJECT_CONTEXT.md §5).
 
 Rules implemented:

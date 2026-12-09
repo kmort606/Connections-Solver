@@ -1,3 +1,5 @@
+# AI ATTRIBUTION: This file was written with the help of Claude (Anthropic's AI assistant).
+# Claude drafted the code at Emme's direction; Emme reviewed, ran, and tested it.
 """Evaluation: play solvers through ConnectionsGame and log results JSON.
 
     from src.eval import evaluate
